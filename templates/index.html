@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10172a">
+    <title>Iris | Flower Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <div class="brand-mark" aria-hidden="true">✿</div>
+            <p class="eyebrow">BOTANICAL CLASSIFIER</p>
+            <h1 id="page-title">Meet your <span>iris.</span></h1>
+            <p class="intro-copy">
+                Enter four measurements to discover which Iris variety your
+                flower most resembles.
+            </p>
+            <svg class="flower-art" viewBox="0 0 240 220" role="img" aria-label="Purple iris flower illustration">
+                <path d="M119 97c-4 42 5 80 1 112" fill="none" stroke="#477c54" stroke-width="8" stroke-linecap="round"/>
+                <path d="M119 157c-38-31-54-18-47-10 12 16 31 21 47 20m2 15c30-36 50-28 44-18-9 16-27 24-44 27" fill="#75a96d"/>
+                <path d="M117 103C76 91 56 70 71 52c21 1 40 17 51 51" fill="#a88be8"/>
+                <path d="M123 103c41-12 61-33 46-51-21 1-40 17-51 51" fill="#c0a6f2"/>
+                <path d="M120 96c-31-27-32-66-9-82 20 12 24 48 9 82" fill="#8f6bd5"/>
+                <path d="M120 96c31-27 32-66 9-82-20 12-24 48-9 82" fill="#a582e3"/>
+                <path d="M119 102c-21 11-43 10-49 1 10-19 31-22 49-1m2 0c21 11 43 10 49 1-10-19-31-22-49-1" fill="#7251bb"/>
+                <circle cx="120" cy="96" r="10" fill="#f3c76b"/>
+                <circle cx="120" cy="96" r="3" fill="#754b39"/>
+            </svg>
+            <div class="variety-list" aria-label="Possible varieties">
+                <span><i class="dot setosa"></i> Setosa</span>
+                <span><i class="dot versicolor"></i> Versicolor</span>
+                <span><i class="dot virginica"></i> Virginica</span>
+            </div>
+        </section>
+
+        <section class="predictor-card" aria-label="Flower measurements">
+            <div class="card-heading">
+                <div>
+                    <p class="eyebrow">FLOWER DETAILS</p>
+                    <h2>Measurements</h2>
+                </div>
+                <span class="unit-pill">CENTIMETERS</span>
+            </div>
+
+            <form action="/predict" method="post">
+                <div class="measurement-grid">
+                    <label class="field">
+                        <span>Sepal length</span>
+                        <span class="input-wrap">
+                            <input type="number" name="sepal_length" min="0.1" step="any"
+                                   value="{{ measurements.sepal_length }}" required>
+                            <span>cm</span>
+                        </span>
+                    </label>
+                    <label class="field">
+                        <span>Sepal width</span>
+                        <span class="input-wrap">
+                            <input type="number" name="sepal_width" min="0.1" step="any"
+                                   value="{{ measurements.sepal_width }}" required>
+                            <span>cm</span>
+                        </span>
+                    </label>
+                    <label class="field">
+                        <span>Petal length</span>
+                        <span class="input-wrap">
+                            <input type="number" name="petal_length" min="0.1" step="any"
+                                   value="{{ measurements.petal_length }}" required>
+                            <span>cm</span>
+                        </span>
+                    </label>
+                    <label class="field">
+                        <span>Petal width</span>
+                        <span class="input-wrap">
+                            <input type="number" name="petal_width" min="0.1" step="any"
+                                   value="{{ measurements.petal_width }}" required>
+                            <span>cm</span>
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit">
+                    <span>Identify my iris</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            {% if prediction %}
+            <div class="result" role="status" aria-live="polite">
+                <img class="result-flower" src="{{ flower_image }}" alt="Iris {{ prediction }} flower">
+                <div>
+                    <p class="eyebrow">YOUR FLOWER IS MOST LIKELY</p>
+                    <h2>Iris {{ prediction }}</h2>
+                </div>
+            </div>
+            {% endif %}
+        </section>
+
+        <footer>Powered by your trained Iris classification model</footer>
+    </main>
+</body>
+</html>
